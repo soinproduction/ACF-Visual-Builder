@@ -709,6 +709,43 @@ code {
   margin-top: 18px;
 }
 
+.export-bar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.export-status {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b8c7da;
+}
+
+.export-status--saving {
+  border-color: rgba(83, 229, 255, 0.22);
+  background: rgba(83, 229, 255, 0.08);
+  color: #dffbff;
+}
+
+.export-status--success {
+  border-color: rgba(125, 255, 179, 0.24);
+  background: rgba(125, 255, 179, 0.08);
+  color: #e7fff1;
+}
+
+.export-status--error {
+  border-color: rgba(255, 95, 200, 0.22);
+  background: rgba(255, 95, 200, 0.08);
+  color: #ffe7f5;
+}
+
 .file-list details {
   border: 1px solid #d8e4ef;
   border-radius: 16px;
@@ -1203,6 +1240,11 @@ body::before {
     linear-gradient(180deg, rgba(114, 122, 134, 0.42) 0%, rgba(76, 83, 93, 0.5) 100%);
   color: #f3f6fa;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.72;
 }
 
 .quick-actions button:hover,

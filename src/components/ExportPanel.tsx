@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { GeneratedFile, SectionSchema } from '../lib/types'
 
 type ExportPanelProps = {
@@ -33,13 +34,27 @@ async function saveToDirectory(schema: SectionSchema, files: GeneratedFile[]) {
 }
 
 export function ExportPanel({ files, schema }: ExportPanelProps) {
+  const [status, setStatus] = useState<{ type: 'idle' | 'saving' | 'success' | 'error'; message: string }>({
+    type: 'idle',
+    message: '',
+  })
+
   const handleDownload = async () => {
     try {
+      setStatus({ type: 'saving', message: 'Saving section files...' })
       await saveToDirectory(schema, files)
-      window.alert(`Section files saved into "${schema.sectionName}" via directory picker.`)
+      setStatus({
+        type: 'success',
+        message: `Saved to "${schema.sectionName}" successfully.`,
+      })
     } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        setStatus({ type: 'idle', message: '' })
+        return
+      }
+
       const message = error instanceof Error ? error.message : 'Failed to save files.'
-      window.alert(message)
+      setStatus({ type: 'error', message })
     }
   }
 
@@ -50,9 +65,15 @@ export function ExportPanel({ files, schema }: ExportPanelProps) {
         <p>Generated output mirrors the section contract in your WordPress theme.</p>
       </div>
 
-      <button type="button" className="primary" onClick={handleDownload}>
-        Save Section Folder
-      </button>
+      <div className="export-bar">
+        <button type="button" className="primary" onClick={handleDownload} disabled={status.type === 'saving'}>
+          {status.type === 'saving' ? 'Saving...' : 'Save Section Folder'}
+        </button>
+
+        <div className={`export-status export-status--${status.type}`} aria-live="polite">
+          {status.message || 'Choose a destination folder and export the generated section files.'}
+        </div>
+      </div>
 
       <div className="file-list">
         {files.map((file) => (
